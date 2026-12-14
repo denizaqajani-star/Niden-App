@@ -475,3 +475,28 @@ setTimeout(() => {
   el.style.opacity = '0';
   setTimeout(() => el.remove(), 500);
 }, 2800);
+let lastPaw = 0;
+
+document.addEventListener("mousemove", function(e) {
+  if (Date.now() - lastPaw < 80) return;
+
+  lastPaw = Date.now();
+
+  const paw = document.createElement("span");
+
+  paw.className = "paw-trail";
+  paw.textContent = "🐾︎";
+paw.style.color = "#79A9B6";
+
+  paw.style.left = e.clientX + "px";
+  paw.style.top = e.clientY + "px";
+
+  document.body.appendChild(paw);
+
+  setTimeout(function() {
+    paw.remove();
+  }, 1000);
+});
+function setTheme(theme) {
+  document.body.classList.toggle("girl", theme === "girl");
+}

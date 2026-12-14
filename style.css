@@ -671,3 +671,40 @@ main {
 main:has(#homeNavSlot) .top {
   display: none;
 }
+.paw-trail {
+  position: fixed;
+  pointer-events: none;
+  font-size: 18px;
+  z-index: 9999;
+  animation: pawFade 1s forwards;
+  -webkit-text-stroke: 1px #79A9B6;
+-webkit-text-fill-color: transparent;
+}
+
+@keyframes pawFade {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(15px) scale(0.5);
+  }
+}
+body.girl:not(.dark) {
+  color: #995575;
+}
+
+body.girl:not(.dark) .hero,
+body.girl:not(.dark) .bento button {
+  background: #F8DCE7;
+}
+
+body.girl:not(.dark) button {
+  background-color: #D99AB5;
+}
+
+body.girl .paw-trail {
+  -webkit-text-stroke: 1px #D99AB5;
+}
