@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NIDEN — Bir ömür birlikte</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="splash" id="splash">
+      <h1>NIDEN</h1>
+      <img src="images/niden.webp" alt="Niden">
+      <h2>Bir ömür birlikte.</h2>
+      <small>Her pati bir hikâye.</small>
+      <div class="loading">
+      </div>
+      <small>Yükleniyor…</small>
+    </div>
+    <header class="brandbar">
+      <div>
+        <b>NIDEN</b>
+        <small>Bir ömür birlikte.</small>
+      </div>
+      <button class="secondary" onclick="go(pages[7])" aria-label="Bildirimler">Bildirimler</button>
+    </header>
+    <main>
+      <nav id="nav" aria-label="Hızlı erişim">
+      </nav>
+      <div class="top">
+        <div>
+          <small>NIDEN / YAŞAM ASİSTANI</small>
+          <h1 id="heading">
+          </h1>
+        </div>
+        <button class="secondary" onclick="go('Bildirimler')">
+          <span class="ico" aria-hidden="true" style="background:#D2E6E9;color:#285A70">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 17h14l-2-4V9a5 5 0 0 0-10 0v4zM10 21h4"/>
+            </svg>
+          </span> Bildirimler <span id="count">
+        </span>
+      </button>
+    </div>
+    <div id="content">
+    </div>
+  </main>
+  <nav id="dock" aria-label="Alt menü">
+  </nav>
+  <div id="quick" hidden class="quick">
+    <div class="quickpanel">
+      <div class="line">
+        <h2>Yeni kayıt</h2>
+        <button class="secondary" onclick="quick(false)">Kapat</button>
+      </div>
+      <div id="quickitems">
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast">
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js">
+  </script>
+  <script src="script.js">
+  </script>
+  <script src="App.jsx">
+  </script>
+</body>
+</html>
