@@ -8,13 +8,48 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
+<div id="loginPage">
+  <div class="loginBox">
+   
+
+<img src="images/niden.webp" alt="Niden">
+
+<h2 data-lang="welcome">Hoş Geldiniz!</h2>
+
+<input type="email" id="loginEmail"
+    placeholder="E-posta" data-placeholder="email">
+
+<input type="password" id="loginPassword"
+    placeholder="Şifre" data-placeholder="password">
+
+<button id="loginBtn" data-lang="login">
+    Giriş Yap
+</button>
+
+<button id="registerBtn" data-lang="register">
+    Hesap Oluştur
+</button>
+
+<div class="login-divider" data-lang="or">veya</div>
+
+<button id="guestBtn" class="guest-btn" data-lang="guest">
+    Misafir Olarak Devam Et
+</button>
+
+</div>
+</div>
     <div class="splash" id="splash">
       <h1>NIDEN</h1>
       <img src="images/niden.webp" alt="Niden">
       <h2>Bir ömür birlikte.</h2>
       <small>Her pati bir hikâye.</small>
-      <div class="loading">
-      </div>
+      <div class="paw-loader">
+  <span>🐾</span>
+  <span>🐾</span>
+  <span>🐾</span>
+  <span>🐾</span>
+</div>
+
       <small>Yükleniyor…</small>
     </div>
     <header class="brandbar">
@@ -24,6 +59,27 @@
       </div>
       <button onclick="setTheme('boy')">♂ Boy</button>
 <button onclick="setTheme('girl')">♀ Girl</button>
+
+
+<div class="language-menu">
+    <button id="languageBtn" onclick="toggleLanguageMenu()">
+        <svg width="19" height="19" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9"/>
+            <ellipse cx="12" cy="12" rx="4" ry="9"/>
+            <path d="M3 12h18"/>
+        </svg>
+        <span id="languageText">TR</span>
+        <span>&#8964;</span>
+    </button>
+    <div id="languageOptions">
+        <button onclick="chooseLanguage('tr')">Türkçe</button>
+        <button onclick="chooseLanguage('en')">English</button>
+        <button onclick="chooseLanguage('fa')">&#1601;&#1575;&#1585;&#1587;&#1740;</button>
+    </div>
+</div>
+
+
       <button class="secondary" onclick="go(pages[7])" aria-label="Bildirimler">Bildirimler</button>
     </header>
     <main>
@@ -42,6 +98,9 @@
             </svg>
           </span> Bildirimler <span id="count">
         </span>
+      </button>
+      <button id="logoutBtn" class="secondary">
+        Çikiş Yap
       </button>
     </div>
     <div id="content">
@@ -69,5 +128,85 @@
   </script>
   <script src="App.jsx">
   </script>
+  <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyAPS72A-lzhYo4d9wtDzBu7AQ2z9A1MY0M",
+    authDomain: "niden-34a84.firebaseapp.com",
+    projectId: "niden-34a84",
+    storageBucket: "niden-34a84.firebasestorage.app",
+    messagingSenderId: "1061062714349",
+    appId: "1:1061062714349:web:84727c272061f1556ebde4"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+
+  import { getAuth, createUserWithEmailAndPassword,
+signInWithEmailAndPassword, onAuthStateChanged }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const auth = getAuth(app);
+
+registerBtn.onclick = async () => {
+  try {
+    await createUserWithEmailAndPassword(
+      auth, loginEmail.value, loginPassword.value
+    );
+  } catch (error) {
+    alert("Kayıt başarısız: " + error.message);
+  }
+};
+
+loginBtn.onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth, loginEmail.value, loginPassword.value
+    );
+  } catch (error) {
+    alert("Giriş başarısız: " + error.message);
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  document.getElementById("loginPage").style.display =
+    user ? "none" : "flex";
+});
+import { signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+document.getElementById("logoutBtn").onclick = async () => {
+  try {
+    await signOut(auth);
+    document.getElementById("loginPassword").value = "";
+  } catch (error) {
+    alert("Çıkış başarısız: " + error.message);
+  }
+};
+document.addEventListener("click", async (e) => {
+if (e.target.id === "profileLoginBtn") {
+document.getElementById("loginPage").style.display = "flex";
+}
+
+if (e.target.id === "profileLogoutBtn") {
+    document.getElementById("logoutBtn").click();
+}
+});
+import { signInAnonymously }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+document.getElementById("guestBtn").onclick = async () => {
+  try {
+    await signInAnonymously(auth);
+  } catch (error) {
+    alert(error.message);
+  }
+};
+</script>
+<script src="language.js"></script>
 </body>
-</html>
+</html> 

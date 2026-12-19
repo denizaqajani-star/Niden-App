@@ -265,6 +265,21 @@ else if (page === pages[1]) {
         photo
       };
     });
+
+c.insertAdjacentHTML('beforeend', `
+<div class="account-card">
+<h2>Hesap Ayarları</h2>
+
+    <button id="profileLoginBtn">
+        Giriş Yap / Hesap Oluştur
+    </button>
+
+    <button id="profileLogoutBtn">
+        Çıkış Yap
+    </button>
+</div>
+`);
+
   }
 else if (page === pages[2]) {
     c.innerHTML = `<div class="grid">${card('Yeni sağlık kaydı', form('health', `<label>Kayıt türü</label><select name="type"><option>İlaç</option><option>Aşı</option><option>Veteriner randevusu</option><option>Hastalık</option><option>Ölçüm</option></select>${field('title', 'Başlık / ilaç adı')}${field('date', 'Tarih', '', 'date')}${field('time', 'Saat', '', 'time')}${area('note', 'Veterinerin talimatı, doz veya notlar')}<label>Reçete / belge (en fazla 1 MB)</label><input name="attachment" type="file" accept="image/*,application/pdf">`))}${card('Sağlık geçmişi', rows(db.health, 'health'))}</div><p class="muted">İlaç ve aşı planını veterinerinizin talimatlarına göre girin. Hatırlatmalar uygulama açıkken çalışır.</p>`;

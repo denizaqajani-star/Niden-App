@@ -708,3 +708,235 @@ body.girl:not(.dark) button {
 body.girl .paw-trail {
   -webkit-text-stroke: 1px #D99AB5;
 }
+
+#loginPage {
+  position: fixed;
+  inset: 0;
+  background: #F5F0E7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9998;
+  overflow: auto;
+}
+
+.loginBox {
+  background: #FFFCF7;
+  width: 350px;
+  max-width: 90%;
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 30px #285A7020;
+}
+
+.loginBox img {
+  width: 130px;
+  margin: 15px 0;
+}
+
+.loginBox input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #D2E6E9;
+  border-radius: 12px;
+}
+
+.loginBox button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+#registerBtn {
+  background: #D2E6E9;
+  color: #285A70;
+}
+#logoutBtn {
+  display: inline-flex !important;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: #D2E6E9;
+  color: #285A70;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+.paw-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  height: 65px;
+}
+
+.paw-loader span {
+  font-size: 30px;
+  color: #79A9B6;
+  font-variant-emoji: text;
+  opacity: 0.2;
+  animation: pawWalk 1.8s infinite;
+}
+
+.paw-loader span:nth-child(even) {
+  color: #D9A5B3;
+  transform: translateY(-12px);
+}
+
+.paw-loader span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.paw-loader span:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.paw-loader span:nth-child(4) {
+  animation-delay: 0.9s;
+}
+
+@keyframes pawWalk {
+  0%, 100% {
+    opacity: 0.2;
+  }
+
+  40%, 65% {
+    opacity: 1;
+  }
+}
+.login-divider {
+  text-align: center;
+  color: #87949A;
+  margin: 12px 0;
+}
+
+.guest-btn {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #D9A5B3;
+  border-radius: 14px;
+  background: #F4DFE5;
+  color: #285A70;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.guest-btn:hover {
+  background: #EAC8D2;
+}
+
+#registerBtn {
+  background: #F4DFE5;
+  color: #285A70;
+}
+#loginPage {
+    display: none;
+}
+#loginPage {
+    display: none;
+    z-index: 9998;
+}
+
+#splash {
+    z-index: 9999;
+}
+#logoutBtn {
+    display: none !important;
+}
+
+.account-card {
+    background: #FFFCF7;
+    padding: 24px;
+    margin-top: 20px;
+    border-radius: 24px;
+}
+
+#profileLoginBtn {
+    background: #D2E6E9;
+    color: #285A70;
+    margin: 6px;
+}
+
+#profileLogoutBtn {
+    background: #F4DEDA;
+    color: #B66E68;
+    margin: 6px;
+}
+.language-menu {
+    position: relative;
+    flex-shrink: 0;
+}
+
+#languageBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: #285A70;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+#languageOptions {
+    display: none;
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    min-width: 120px;
+    background: #FFFCF7;
+    border-radius: 16px;
+    padding: 6px;
+    box-shadow: 0 5px 20px #00000015;
+    z-index: 100;
+}
+
+#languageOptions button {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: #285A70;
+    text-align: start;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+}
+
+#languageOptions button:hover {
+    background: #D2E6E9;
+}
+
+.brandbar button[onclick="setTheme('boy')"],
+.brandbar button[onclick="setTheme('girl')"] {
+    border-radius: 16px;
+    padding: 10px 16px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 3px 12px #00000006;
+    font-weight: 600;
+}
+
+.brandbar button[onclick="setTheme('boy')"] {
+    background: #D2E6E999;
+    color: #527F90;
+    border: 1px solid #C7DDE2;
+}
+
+.brandbar button[onclick="setTheme('girl')"] {
+    background: #F4DEDA99;
+    color: #B47D8D;
+    border: 1px solid #EBD0D6;
+}
+
+#languageBtn {
+    color: #527F90;
+    background: transparent;
+    box-shadow: none;
+}
+
+#languageOptions {
+    background: #FFFCF7E6;
+    backdrop-filter: blur(15px);
+    border: 1px solid #FFFFFF;
+}
