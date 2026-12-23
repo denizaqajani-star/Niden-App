@@ -147,36 +147,61 @@
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
 
-  import { getAuth, createUserWithEmailAndPassword,
-signInWithEmailAndPassword, onAuthStateChanged }
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  sendEmailVerification
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const auth = getAuth(app);
 
 registerBtn.onclick = async () => {
-  try {
-    await createUserWithEmailAndPassword(
-      auth, loginEmail.value, loginPassword.value
-    );
-  } catch (error) {
-    alert("Kayıt başarısız: " + error.message);
-  }
+try {
+const result = await createUserWithEmailAndPassword(
+auth,
+loginEmail.value.trim(),
+loginPassword.value
+);
+
+await sendEmailVerification(result.user);
+
+alert("Doğrulama e-postası gönderildi.");
+} catch (error) {
+alert("İşlem başarısız: " + error.message);
+}
 };
 
 loginBtn.onclick = async () => {
+try {
+const result = await signInWithEmailAndPassword(
+auth,
+loginEmail.value.trim(),
+loginPassword.value
+);
+
+if (!result.user.emailVerified) {
   try {
-    await signInWithEmailAndPassword(
-      auth, loginEmail.value, loginPassword.value
-    );
-  } catch (error) {
-    alert("Giriş başarısız: " + error.message);
+    await sendEmailVerification(result.user);
+    alert("Lütfen e-postanızı doğrulayın.");
+  } finally {
+    await signOut(auth);
   }
+}
+} catch (error) {
+alert("İşlem başarısız: " + error.message);
+}
 };
 
 onAuthStateChanged(auth, user => {
+  const allowed = user &&
+    (user.emailVerified || user.isAnonymous);
+
   document.getElementById("loginPage").style.display =
-    user ? "none" : "flex";
+    allowed ? "none" : "flex";
 });
+  
 import { signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 document.getElementById("logoutBtn").onclick = async () => {
